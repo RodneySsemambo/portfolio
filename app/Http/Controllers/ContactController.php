@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\ContactMessageReceived;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 
 class ContactController extends Controller
 {
@@ -17,6 +19,12 @@ class ContactController extends Controller
             'message'    => 'required|string|max:3000',
         ]);
 
+        $recipient = config('mail.contact_notification_email');
+
+        if (!is_string($recipient) || filter_var($recipient, FILTER_VALIDATE_EMAIL) === false) {
+            abort(503, 'Contact notifications are not configured.');
+        }
+
         DB::table('contacts')->insert([
             'first_name' => $validated['first_name'],
             'last_name'  => $validated['last_name'] ?? null,
@@ -26,6 +34,8 @@ class ContactController extends Controller
             'created_at' => now(),
             'updated_at' => now(),
         ]);
+
+        Mail::to($recipient)->send(new ContactMessageReceived($validated));
 
         return redirect('/')->with('success', 'Message sent!');
     }
