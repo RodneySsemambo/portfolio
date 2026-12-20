@@ -13,7 +13,7 @@ class ContactMessagesTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_contact_form_stores_the_message_and_emails_the_configured_inbox(): void
+    public function test_contact_form_emails_the_message_without_saving_it_to_the_database(): void
     {
         Mail::fake();
         config()->set('mail.contact_notification_email', 'owner@example.test');
@@ -25,13 +25,7 @@ class ContactMessagesTest extends TestCase
         ]);
 
         $response->assertRedirect('/#contact');
-        $this->assertDatabaseHas('contacts', [
-            'first_name' => 'Alex Sender',
-            'email' => null,
-            'phone' => '+256 700 123456',
-            'message' => 'I would like to discuss a project.',
-            'read' => false,
-        ]);
+        $this->assertDatabaseCount('contacts', 0);
         Mail::assertSent(ContactMessageReceived::class, function (ContactMessageReceived $mail): bool {
             return $mail->hasTo('owner@example.test')
                 && $mail->contact['phone'] === '+256 700 123456'
@@ -97,7 +91,7 @@ class ContactMessagesTest extends TestCase
             ->assertSessionHasErrors('phone');
     }
 
-    public function test_contact_message_is_saved_and_user_is_not_told_email_was_sent_when_transport_fails(): void
+    public function test_contact_message_is_not_saved_when_email_transport_fails(): void
     {
         config()->set('mail.contact_notification_email', 'owner@example.test');
         Mail::shouldReceive('to')
@@ -114,10 +108,6 @@ class ContactMessagesTest extends TestCase
             ->assertSessionHas('warning')
             ->assertSessionMissing('success');
 
-        $this->assertDatabaseHas('contacts', [
-            'first_name' => 'Alex Sender',
-            'phone' => '+256 700 123456',
-            'message' => 'Please call me back.',
-        ]);
+        $this->assertDatabaseCount('contacts', 0);
     }
 }

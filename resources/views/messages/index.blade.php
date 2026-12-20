@@ -55,7 +55,7 @@
                 <p>{{ $message->message }}</p>
             </article>
         @empty
-            <p class="muted">No messages yet. New contact form submissions will appear here.</p>
+            <p class="muted">No saved messages. New contact form submissions are emailed directly and are not stored here.</p>
         @endforelse
 
         {{ $messages->links() }}

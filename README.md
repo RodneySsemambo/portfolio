@@ -3,7 +3,7 @@
 
 ## Contact messages
 
-The public contact form asks for a name, phone number, and message. Submissions are stored in the `contacts` table and emailed to `CONTACT_NOTIFICATION_EMAIL`; the form confirms that the message reached the configured mail transport. The private inbox is available at `/messages`; set `CONTACT_INBOX_PASSWORD` before using it.
+The public contact form asks for a name, phone number, and message, then emails it to `CONTACT_NOTIFICATION_EMAIL` without storing it in the database. The private inbox at `/messages` contains messages saved before database storage was removed; set `CONTACT_INBOX_PASSWORD` before using it.
 
 Configure these values in the deployment environment (do not commit `.env` or mail credentials):
 
@@ -16,4 +16,4 @@ Configure these values in the deployment environment (do not commit `.env` or ma
 - `CONTACT_NOTIFICATION_EMAIL` with the destination inbox (defaults to `MAIL_USERNAME`)
 - `CONTACT_INBOX_PASSWORD` with a strong, unique password for `/messages`
 
-Run `php artisan migrate --force` after deployment to add the contact phone field while retaining existing messages. The contact route is rate-limited to reduce mail abuse.
+The contact route is rate-limited to reduce mail abuse. If mail delivery fails, the form tells the sender the message was not sent or stored and provides the urgent contact number.
