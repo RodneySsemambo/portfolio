@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rodney Ssemambo — Laravel Developer</title>
+    <meta name="portfolio" content="Peronal portfolio about work experience in laravel (PHP) and mordern frontend frameworks such as React and Nextjs ,
+    Delivering production work end to end project">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
@@ -948,7 +950,7 @@
         <div class="hero-left">
             <div class="hero-badge">
                 <span class="dot"></span>
-                Available for remote work
+                Available for work
             </div>
 
             <h1 class="hero-name">
@@ -957,7 +959,7 @@
             </h1>
 
             <p class="hero-title">
-                <strong>Laravel & PHP Developer</strong> · Kampala, Uganda 🇺🇬
+                <strong>Fullstack Web Developer</strong> · Kampala, Uganda 🇺🇬
             </p>
 
             <p class="hero-desc">
@@ -993,10 +995,9 @@
         <div class="hero-right">
             <div class="photo-frame">
                 <div class="photo-inner">
-                    <img src="{{ asset('images/rodney.jpg') }}" alt="Rodney Ssemambo"> 
+                    <img src="{{ asset('images/new photo-1.jpg') }}" alt="Rodney Ssemambo">
                     <div class="photo-placeholder">
                         <svg width="64" height="64" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                        <span>Add your photo here<br><small>resources/images/rodney.jpg</small></span>
                     </div>
                 </div>
 
@@ -1005,7 +1006,8 @@
                     <div class="tech-pills" style="margin-top:0.5rem;">
                         <span class="tech-pill">Laravel</span>
                         <span class="tech-pill">PHP 8.2</span>
-                        <span class="tech-pill">MySQL</span>
+                        <span class="tech-pill">React</span>
+                        <span class="tech-pill">Nextjs</span>
                     </div>
                 </div>
 
@@ -1022,7 +1024,9 @@
         <div class="about-grid">
             <div class="about-text reveal">
                 <p>
-                    I'm a <strong>self-taught Laravel & PHP developer</strong> based in Kampala, Uganda. I got into programming because I love building things that solve real problems — not just tutorial clones.
+                    I'm a <strong>fullstack web developer</strong> based in Kampala, Uganda. I architect and build production-ready web systems and RESTful APIs. I specialize in clean architecture (Service-Repository pattern), secure payment integrations (Mobile Money), and containerized deployments.
+
+🟢 Currently open to Junior/Entry-Level Full-Stack roles (Remote or Kampala-based) and freelance projects.
                 </p>
                 <p>
                     My flagship project is a <strong>full-stack healthcare booking platform</strong> complete with mobile money payments, an AI-powered chatbot, role-based dashboards, and a comprehensive test suite. I built every part of it from architecture to deployment.
@@ -1138,6 +1142,41 @@
         <h2 class="section-title reveal">Things I've built</h2>
 
         <div class="projects-grid">
+              <div class="project-card reveal" style="grid-column: span 1;">
+                <div class="project-image">
+                    <div class="project-image-placeholder">🏥</div>
+                    <span class="project-badge">Featured</span>
+                </div>
+                <div class="project-body">
+                    <div class="project-title">Evently</div>
+                    <div class="project-desc">
+                      Two sided marketplace
+                      Payments: Integrated MTN/Airtel Mobile Money with HMAC-verified webhooks for secure collections and automated provider payouts.
+Architecture: Built a custom 10% commission split system and a comprehensive Filament v4 Admin Dashboard.
+DevOps: Containerized the backend with Docker and deployed to Render; hosted the React frontend on Vercel.
+Challenge Solved: Implemented secure Bearer Token authentication to solve cross-domain issues between separate cloud environments.
+                    </div>
+                    <div class="project-stack">
+                        <span class="stack-tag">Laravel 11</span>
+                        <span class="stack-tag">Reactjs</span>
+                        <span class="stack-tag">Nextjs</span>
+                        <span class="stack-tag">Filament</span>
+                        <span class="stack-tag">MySQL</span>
+                        <span class="stack-tag">Docker</span>
+                        <span class="stack-tag">PHPUnit</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://event-system-amber.vercel.app" class="project-link primary" target="_blank">
+                            Live Demo
+                            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                        </a>
+                        <a href="https://github.com/RodneySsemambo/Event-System" class="project-link ghost" target="_blank">
+                            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                           View Repo on GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
             <!-- Project 1 - Main -->
             <div class="project-card reveal" style="grid-column: span 1;">
                 <div class="project-image">
@@ -1370,7 +1409,7 @@
                         </div>
                         <div class="contact-item-text">
                             <div class="contact-item-label">Email</div>
-                            <div class="contact-item-value">rodneyssemambo88@gmail.com</div>
+                            <div class="contact-item-value">ssemamborodney94@gmail.com</div>
                      
 
                         </div>
@@ -1391,7 +1430,7 @@
                         </div>
                         <div class="contact-item-text">
                             <div class="contact-item-label">Phone/Whatsapp Me</div>
-                            <div class="contact-item-value">0756886299</div>
+                            <div class="contact-item-value">0762379935</div>
                         </div>
                     </a>
                 </div>
