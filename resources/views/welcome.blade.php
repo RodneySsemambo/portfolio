@@ -1458,6 +1458,11 @@ Challenge Solved: Implemented secure Bearer Token authentication to solve cross-
                         Your message has been sent to my inbox. I’ll reply as soon as possible. Thank you for reaching out!
                     </div>
                 @endif
+                @if(session('warning'))
+                    <div class="form-feedback error" role="alert">
+                        {{ session('warning') }}
+                    </div>
+                @endif
                 @if($errors->any())
                     <div class="form-feedback error" role="alert">
                         Please check the highlighted fields and try again.

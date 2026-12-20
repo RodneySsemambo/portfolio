@@ -6,6 +6,7 @@ use App\Mail\ContactMessageReceived;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Symfony\Component\Mailer\Exception\TransportException;
 use Tests\TestCase;
 
 class ContactMessagesTest extends TestCase
@@ -94,5 +95,29 @@ class ContactMessagesTest extends TestCase
         ])
             ->assertRedirect('/#contact')
             ->assertSessionHasErrors('phone');
+    }
+
+    public function test_contact_message_is_saved_and_user_is_not_told_email_was_sent_when_transport_fails(): void
+    {
+        config()->set('mail.contact_notification_email', 'owner@example.test');
+        Mail::shouldReceive('to')
+            ->once()
+            ->with('owner@example.test')
+            ->andThrow(new TransportException('SMTP connection timed out.'));
+
+        $this->post('/contact', [
+            'name' => 'Alex Sender',
+            'phone' => '+256 700 123456',
+            'message' => 'Please call me back.',
+        ])
+            ->assertRedirect('/#contact')
+            ->assertSessionHas('warning')
+            ->assertSessionMissing('success');
+
+        $this->assertDatabaseHas('contacts', [
+            'first_name' => 'Alex Sender',
+            'phone' => '+256 700 123456',
+            'message' => 'Please call me back.',
+        ]);
     }
 }
