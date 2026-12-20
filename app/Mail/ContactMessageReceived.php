@@ -20,10 +20,13 @@ class ContactMessageReceived extends Mailable
     public function envelope(): Envelope
     {
         $name = trim(($this->contact['first_name'] ?? '').' '.($this->contact['last_name'] ?? ''));
+        $replyTo = !empty($this->contact['email'])
+            ? new Address($this->contact['email'], $name)
+            : null;
 
         return new Envelope(
-            subject: 'New portfolio contact message',
-            replyTo: [new Address($this->contact['email'], $name)],
+            subject: 'New portfolio message from '.$name,
+            replyTo: $replyTo,
         );
     }
 

@@ -36,10 +36,17 @@
 
         @forelse ($messages as $message)
             <article class="message">
-                <h2>{{ $message->subject ?: 'No subject' }}</h2>
+                <h2>{{ trim($message->first_name.' '.($message->last_name ?? '')) }}</h2>
+                @if ($message->subject)
+                    <p class="muted">{{ $message->subject }}</p>
+                @endif
                 <div class="message-meta muted">
-                    <span>{{ trim($message->first_name.' '.($message->last_name ?? '')) }}</span>
-                    <a href="mailto:{{ $message->email }}">{{ $message->email }}</a>
+                    @if ($message->phone)
+                        <a href="tel:{{ $message->phone }}">{{ $message->phone }}</a>
+                    @endif
+                    @if ($message->email)
+                        <a href="mailto:{{ $message->email }}">{{ $message->email }}</a>
+                    @endif
                     <time datetime="{{ $message->created_at }}">{{ \Illuminate\Support\Carbon::parse($message->created_at)->format('M j, Y g:i A') }}</time>
                     @if (!$message->read)
                         <span class="badge">New</span>

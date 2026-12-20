@@ -18,23 +18,23 @@ class ContactMessagesTest extends TestCase
         config()->set('mail.contact_notification_email', 'owner@example.test');
 
         $response = $this->post('/contact', [
-            'first_name' => 'Alex',
-            'last_name' => 'Sender',
-            'email' => 'alex@example.test',
-            'subject' => 'Project inquiry',
+            'name' => 'Alex Sender',
+            'phone' => '+256 700 123456',
             'message' => 'I would like to discuss a project.',
         ]);
 
-        $response->assertRedirect('/');
+        $response->assertRedirect('/#contact');
         $this->assertDatabaseHas('contacts', [
-            'first_name' => 'Alex',
-            'email' => 'alex@example.test',
+            'first_name' => 'Alex Sender',
+            'email' => null,
+            'phone' => '+256 700 123456',
             'message' => 'I would like to discuss a project.',
             'read' => false,
         ]);
         Mail::assertSent(ContactMessageReceived::class, function (ContactMessageReceived $mail): bool {
             return $mail->hasTo('owner@example.test')
-                && $mail->contact['email'] === 'alex@example.test';
+                && $mail->contact['phone'] === '+256 700 123456'
+                && $mail->contact['first_name'] === 'Alex Sender';
         });
     }
 
@@ -46,6 +46,7 @@ class ContactMessagesTest extends TestCase
             'first_name' => 'Alex',
             'last_name' => 'Sender',
             'email' => 'alex@example.test',
+            'phone' => '+256 700 123456',
             'subject' => 'Project inquiry',
             'message' => 'Please contact me about a project.',
             'read' => false,
@@ -63,6 +64,7 @@ class ContactMessagesTest extends TestCase
         $this->get(route('messages.index'))
             ->assertOk()
             ->assertSee('Please contact me about a project.')
+            ->assertSee('+256 700 123456')
             ->assertSee('New');
 
         $this->assertDatabaseHas('contacts', [
@@ -76,11 +78,21 @@ class ContactMessagesTest extends TestCase
         config()->set('mail.contact_notification_email', null);
 
         $this->post('/contact', [
-            'first_name' => 'Alex',
-            'email' => 'alex@example.test',
+            'name' => 'Alex',
+            'phone' => '+256 700 123456',
             'message' => 'A message that should not be accepted silently.',
         ])->assertStatus(503);
 
         $this->assertDatabaseCount('contacts', 0);
+    }
+
+    public function test_contact_form_requires_a_phone_number(): void
+    {
+        $this->post('/contact', [
+            'name' => 'Alex Sender',
+            'message' => 'Please call me back.',
+        ])
+            ->assertRedirect('/#contact')
+            ->assertSessionHasErrors('phone');
     }
 }

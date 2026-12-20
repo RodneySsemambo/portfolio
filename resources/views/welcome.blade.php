@@ -712,6 +712,19 @@
 
         /* Contact Form */
         .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+        .contact-note {
+            margin-bottom: 1.25rem;
+            padding: 1rem 1.125rem;
+            background: var(--surface);
+            border: 1px solid rgba(79,156,249,0.2);
+            border-radius: 0.875rem;
+        }
+        .contact-note strong { display: block; color: var(--text); font-size: 0.95rem; margin-bottom: 0.3rem; }
+        .contact-note span { color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
+        .form-feedback { margin-bottom: 1rem; padding: 0.9rem 1rem; border-radius: 0.75rem; line-height: 1.5; }
+        .form-feedback.success { color: #b7f7d1; background: rgba(31,157,91,0.12); border: 1px solid rgba(31,157,91,0.3); }
+        .form-feedback.error { color: #ffc0c0; background: rgba(220,65,65,0.1); border: 1px solid rgba(220,65,65,0.3); }
+        .field-error { color: #ffc0c0; font-size: 0.8rem; }
 
         .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
         .form-group label {
@@ -1441,38 +1454,46 @@ Challenge Solved: Implemented secure Bearer Token authentication to solve cross-
 
             <div class="reveal">
                 @if(session('success'))
-                    <div class="alert alert-success">✓ Message sent! I'll get back to you soon.</div>
+                    <div class="form-feedback success" role="status" aria-live="polite">
+                        Your message has been sent to my inbox. I’ll reply as soon as possible. Thank you for reaching out!
+                    </div>
                 @endif
-                @if(session('error'))
-                    <div class="alert alert-error">Something went wrong. Please try again.</div>
+                @if($errors->any())
+                    <div class="form-feedback error" role="alert">
+                        Please check the highlighted fields and try again.
+                    </div>
                 @endif
+
+                <div class="contact-note">
+                    <strong>Your message goes straight to my inbox.</strong>
+                    <span>Leave your name, phone number, and message. I’ll get back to you as soon as possible.</span>
+                </div>
 
                 <form action="/contact" method="POST" class="contact-form">
                     @csrf
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>First Name</label>
-                            <input type="text" name="first_name" placeholder="John" required value="{{ old('first_name') }}">
-                        </div>
-                        <div class="form-group">
-                            <label>Last Name</label>
-                            <input type="text" name="last_name" placeholder="Doe" value="{{ old('last_name') }}">
-                        </div>
+                    <div class="form-group">
+                        <label for="contact-name">Your name</label>
+                        <input id="contact-name" type="text" name="name" placeholder="e.g. Alex Johnson" required maxlength="100" autocomplete="name" value="{{ old('name') }}" aria-describedby="contact-name-error">
+                        @error('name')
+                            <span class="field-error" id="contact-name-error">{{ $message }}</span>
+                        @enderror
                     </div>
                     <div class="form-group">
-                        <label>Email Address</label>
-                        <input type="email" name="email" placeholder="john@company.com" required value="{{ old('email') }}">
+                        <label for="contact-phone">Phone number</label>
+                        <input id="contact-phone" type="tel" name="phone" placeholder="+256 7XX XXX XXX" required maxlength="30" autocomplete="tel" inputmode="tel" value="{{ old('phone') }}" aria-describedby="contact-phone-error">
+                        @error('phone')
+                            <span class="field-error" id="contact-phone-error">{{ $message }}</span>
+                        @enderror
                     </div>
                     <div class="form-group">
-                        <label>Subject</label>
-                        <input type="text" name="subject" placeholder="Job opportunity / Project inquiry" value="{{ old('subject') }}">
-                    </div>
-                    <div class="form-group">
-                        <label>Message</label>
-                        <textarea name="message" rows="5" placeholder="Tell me about the role or project..." required>{{ old('message') }}</textarea>
+                        <label for="contact-message">Your message</label>
+                        <textarea id="contact-message" name="message" rows="5" maxlength="3000" placeholder="How can I help?" required aria-describedby="contact-message-error">{{ old('message') }}</textarea>
+                        @error('message')
+                            <span class="field-error" id="contact-message-error">{{ $message }}</span>
+                        @enderror
                     </div>
                     <button type="submit" class="btn-submit">
-                        Send Message →
+                        Send message to Rodney →
                     </button>
                 </form>
             </div>

@@ -6,19 +6,25 @@ use App\Mail\ContactMessageReceived;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Validator;
 
 class ContactController extends Controller
 {
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'first_name' => 'required|string|max:100',
-            'last_name'  => 'nullable|string|max:100',
-            'email'      => 'required|email|max:255',
-            'subject'    => 'nullable|string|max:255',
-            'message'    => 'required|string|max:3000',
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|string|max:100',
+            'phone' => 'required|string|max:30',
+            'message' => 'required|string|max:3000',
         ]);
 
+        if ($validator->fails()) {
+            return redirect('/#contact')
+                ->withErrors($validator)
+                ->withInput();
+        }
+
+        $validated = $validator->validated();
         $recipient = config('mail.contact_notification_email');
 
         if (!is_string($recipient) || filter_var($recipient, FILTER_VALIDATE_EMAIL) === false) {
@@ -26,17 +32,25 @@ class ContactController extends Controller
         }
 
         DB::table('contacts')->insert([
-            'first_name' => $validated['first_name'],
-            'last_name'  => $validated['last_name'] ?? null,
-            'email'      => $validated['email'],
-            'subject'    => $validated['subject'] ?? null,
+            'first_name' => $validated['name'],
+            'last_name' => null,
+            'email' => null,
+            'phone' => $validated['phone'],
+            'subject' => null,
             'message'    => $validated['message'],
             'created_at' => now(),
             'updated_at' => now(),
         ]);
 
-        Mail::to($recipient)->send(new ContactMessageReceived($validated));
+        Mail::to($recipient)->send(new ContactMessageReceived([
+            'first_name' => $validated['name'],
+            'last_name' => null,
+            'email' => null,
+            'phone' => $validated['phone'],
+            'subject' => null,
+            'message' => $validated['message'],
+        ]));
 
-        return redirect('/')->with('success', 'Message sent!');
+        return redirect('/#contact')->with('success', 'Message sent!');
     }
 }
