@@ -1092,12 +1092,15 @@
                     <span class="skill-tag">Tailwind CSS</span>
                     <span class="skill-tag">Alpine.js</span>
                     <span class="skill-tag">Vite</span>
+                    <span class="skill-tag">Reactjs</span>
+                    <span class="skill-tag">Nextjs</span>
                 </div>
             </div>
             <div class="skill-category reveal">
                 <div class="skill-cat-title">Database</div>
                 <div class="skill-tags">
                     <span class="skill-tag">MySQL 8</span>
+                    <span class="skill-tag">PostgreSQL</span>
                     <span class="skill-tag">Eloquent ORM</span>
                     <span class="skill-tag">Migrations</span>
                     <span class="skill-tag">Query Builder</span>
